@@ -1,0 +1,2 @@
+# IHCE v3.5
+Base v3.4. Arranque Windows con certificados del sistema. Perfil Sandbox Medellín: completar secretos rotados en .env local o en formulario. No se distribuyen secretos. Producción informativa y bloqueada en servidor. Scope de producción recibido comienza con // y requiere confirmación. Código 0500124424 inferido del nombre de llave; confirmar REPS y NIT. Aplicar prestador después de autocompletar ejemplos; conserva formato de referencias y no altera pagador. No se agregan campos ni se certifica conformidad FHIR. Pruebas remotas pendientes.

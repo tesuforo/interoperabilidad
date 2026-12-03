@@ -1,0 +1,1 @@
+Monitor de lectura cada 60 s con pausa en pestaña oculta, HTTPS, metadatos Entra y Gateway autenticado. No prueba automáticamente escrituras ni MPI. Timeout total 120 s Consulta Externa, 60 s otras llamadas IHCE, 30 s OAuth. Sin reintento automático de escrituras. Resultado desconocido requiere conciliación manual. Credenciales Sandbox locales conservadas; no compartir ZIP.

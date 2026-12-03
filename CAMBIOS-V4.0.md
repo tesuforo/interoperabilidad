@@ -1,0 +1,1 @@
+Perfil Sandbox Medellín automático; .env privado con credenciales de prueba suministradas. No compartir ZIP. Producción bloqueada. Consulta externa: selección del prestador por perfil, sincronización y bloqueo de marcador genérico. Sede aún candidata. Fechas e importación conservadas. No se realizan envíos automáticos.

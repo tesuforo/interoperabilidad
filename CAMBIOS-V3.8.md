@@ -1,0 +1,1 @@
+Fechas dinámicas de prueba en Composition.date, Composition.event.period y Encounter.period (UTC-05:00). Autocompletar usa fechas recientes; botón independiente conserva otros campos. No modifica nacimiento ni otras fechas clínicas. Sandbox exclusivamente.

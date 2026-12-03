@@ -1,32 +1,56 @@
-# IHCE — interoperabilidad HL7 FHIR R4 (v4.1.0)
+# IHCE V2 · Centro de Diagnóstico
 
-Consola local Node.js (puerto 4002) para pruebas de interoperabilidad IHCE con el **Sandbox** de MinSalud. Incluye autenticación OAuth2, operaciones de paciente y profesional, preparación y envío de RDA Paciente y RDA Consulta Externa, diagnóstico y monitor de conectividad.
+Aplicación local en Node.js para probar autenticación OAuth2 e interoperabilidad IHCE/RDA con HL7 FHIR R4.
 
-## Estado validado en Sandbox (2 dic 2026)
+## Ejecutar en Windows
 
-- Envío RDA Paciente: respuesta HTTP 200.
-- Envío RDA Consulta Externa: respuesta HTTP 200, `Bundle` tipo `transaction-response`.
-- **No implica certificación de contenido clínico ni aprobación para producción**.
+1. Instala Node.js 18 o superior.
+2. Descomprime la carpeta.
+3. Haz doble clic en `start-windows.bat`.
+4. Se abrirá el navegador en `http://localhost:4002`.
 
-## Ejecutar
+También puedes abrir una terminal dentro de la carpeta y ejecutar:
 
-1. Instalar Node.js compatible con `--use-system-ca`.
-2. Copiar `.env.example` a `.env`, y **completar los valores privados directamente en tu equipo**.
-3. Ejecutar `start-windows.bat` en Windows o `npm start` en una terminal.
-4. Abrir `http://localhost:4002`, seleccionar Sandbox, obtener token y utilizar únicamente datos de prueba autorizados.
+```bash
+npm start
+```
+
+## Qué prueba
+
+- Obtención de token OAuth2 (Client Credentials).
+- Conectividad con el API Gateway IHCE.
+- `Practitioner/$consultar-profesional-salud` para validación de profesional.
+- Consulta exacta/similar de paciente.
+- Consulta de RDA por paciente.
+- Operaciones de envío/consulta tomadas de la colección Postman de prestadores incluida en los materiales de trabajo.
+- Visualización de HTTP, tiempo de respuesta, OperationOutcome y JSON completo.
 
 ## Seguridad
 
-- Este repositorio no contiene `.env`, secretos, llaves de suscripción ni tokens.
-- No pegar credenciales reales en issues, pull requests, logs ni commits.
-- La copia privada entregada para pruebas debe permanecer **fuera de GitHub**.
-- El repositorio es público; antes de cualquier publicación adicional verificar protección de datos personales y secretos.
-- Los valores de Tenant, Scope, Client ID, Client Secret y Subscription Key se leen de la configuración local.
-- Producción no ha sido probada ni validada.
-- No realizar reintentos automáticos de POST cuando una respuesta agota su tiempo: puede haber sido procesada.
+- El proyecto NO incluye Client Secret real.
+- El token se guarda solo en memoria del proceso Node y no se devuelve al navegador.
+- El Client Secret enviado desde la pantalla se usa para obtener el token y no se conserva en el historial.
+- El historial no contiene token, Client Secret ni Subscription Key.
+- Producción bloquea operaciones de escritura hasta que se marque una confirmación explícita.
 
-## Operaciones
+## Opcional: .env
 
-La herramienta incluye soporte de pruebas y generación de JSON FHIR. El monitor de disponibilidad proporciona indicios de conectividad, no una confirmación oficial de caída general del Ministerio. Las advertencias locales sobre referencias y las reglas clínicas siguen en revisión.
+Copia `.env.example` como `.env` y completa los valores si prefieres no pegarlos en la pantalla.
 
-Archivo original del proyecto: `server.js`, `public/`, scripts de inicio y colecciones de pruebas de ejemplo.
+## Importante
+
+La validación del profesional se realiza mediante la operación IHCE para Practitioner. Esta aplicación no hace login directo en RETHUS; IHCE es quien ejecuta la validación según sus servicios y permisos disponibles.
+
+## Diagnóstico de errores V2.1
+Cada prueba muestra ahora un diagnóstico humano con cuatro niveles: qué pasó, causa probable, qué revisar y detalle técnico. La app diferencia errores locales de configuración, OAuth2/Microsoft Entra ID, APIM/autorización, HTTP, FHIR/OperationOutcome y fallas de red/DNS/TLS.
+
+Las credenciales nuevas de Medellín incluyen una `Ocp-Apim-Subscription-Key` por ambiente. Por seguridad no se incluye ninguna llave ni Client Secret dentro del ZIP. Pégala en la pantalla Conexión o configúrala en `.env` como `IHCE_SUBSCRIPTION_KEY`.
+
+Puerto por defecto: `4001`.
+
+
+## V2.3 - Respuesta de error para soporte
+- Diagnóstico específico de AADSTS7000215.
+- Genera una respuesta lista para copiar y enviar a soporte.
+- No incluye Client Secret ni Ocp-Apim-Subscription-Key en el texto generado.
+- Mantiene el detalle técnico JSON para trazabilidad.
