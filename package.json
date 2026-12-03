@@ -1,0 +1,13 @@
+{
+  "name": "ihce-v2-diagnostico",
+  "version": "4.1.0",
+  "private": true,
+  "description": "Consola local Node.js para pruebas IHCE/RDA FHIR R4",
+  "scripts": {
+    "start": "node --use-system-ca server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
